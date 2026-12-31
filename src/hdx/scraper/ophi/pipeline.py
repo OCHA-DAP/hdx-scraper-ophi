@@ -65,6 +65,14 @@ class Pipeline:
         update_date_range("global")
         return start_date, end_date
 
+    def get_admin1_code(self, countryiso3: str, admin1_name: str) -> str | None:
+        if countryiso3 in self._configuration["no_pcode_countries"]:
+            return None
+        admin1_code, _ = self._adminone.get_pcode(countryiso3, admin1_name)
+        if admin1_code in self._configuration["changed_pcodes"].get(countryiso3, []):
+            return None
+        return admin1_code
+
     def add_row(
         self,
         countryiso3: str,
@@ -159,7 +167,7 @@ class Pipeline:
             if not countryiso3:
                 continue
             admin1_name = inrow.get("Subnational  region")
-            admin1_code, _ = self._adminone.get_pcode(countryiso3, admin1_name)
+            admin1_code = self.get_admin1_code(countryiso3, admin1_name)
             row = {
                 "Country ISO3": countryiso3,
                 "Admin 1 PCode": admin1_code,
@@ -249,7 +257,7 @@ class Pipeline:
             if not countryiso3:
                 continue
             admin1_name = inrow["Region"]
-            admin1_code, _ = self._adminone.get_pcode(countryiso3, admin1_name)
+            admin1_code = self.get_admin1_code(countryiso3, admin1_name)
             for i, timepoint in enumerate(self.timepoints):
                 row = {
                     "Country ISO3": countryiso3,
