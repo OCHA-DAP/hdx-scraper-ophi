@@ -67,7 +67,7 @@ datasetinfo:
       url: "https://ophi.org.uk/sites/default/files/2026-10/Table%205%20Region%20Results%20MPI%202026.xlsx"
       sheet: "5.1 MPI Results"
   trend_over_time:
-    url: "https://ophi.org.uk/sites/default/files/2026-10/Table%206%20Changes%20over%20Time%202026.xlsx"
+    url: "https://ophi.org.uk/sites/default/files/2026-12/Table%206%20Changes%20over%20Time%202026_2.xlsx"
     national_sheet: "6.1 Harmonised MPI"
     subnational_sheet: "6.4 Harmonised MPI Region"
 
