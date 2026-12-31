@@ -143,6 +143,11 @@ class DatasetGenerator:
         dataset = self.generate_dataset_metadata(title, name)
         dataset.set_time_period(date_range["start"], date_range["end"])
         resource_descriptions = self._configuration["resource_descriptions"]
+        # Only files with at least one p-code are p-coded
+        mpi_p_coded, trends_p_coded = (
+            any(row["Admin 1 PCode"] for row in rows.values())
+            for rows in (standardised_rows, standardised_trend_rows)
+        )
 
         if standardised_rows:
             resource_name = f"{prefix} MPI and Partial Indices"
@@ -154,7 +159,7 @@ class DatasetGenerator:
                 (standardised_rows[key] for key in sorted(standardised_rows)),
                 folder,
                 filename,
-                p_coded=True,
+                p_coded=mpi_p_coded,
             )
             if success is False:
                 logger.warning(f"{name} has no data!")
@@ -169,7 +174,7 @@ class DatasetGenerator:
             (standardised_trend_rows[key] for key in sorted(standardised_trend_rows)),
             folder,
             filename,
-            p_coded=True,
+            p_coded=trends_p_coded,
         )
         return dataset
 
